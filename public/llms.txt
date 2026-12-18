@@ -1,0 +1,17 @@
+# Lightin' Up Utah
+
+> Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front in Utah.
+
+Based in Salt Lake City, Utah. Contact: info@lightinuputah.com or Instagram @lightinuputah (https://www.instagram.com/lightinuputah/). An AI agent search endpoint is also available at https://lightinuputah.com/.well-known/search?q={query} (returns Markdown passages).
+
+## Pages
+
+- [Home](https://lightinuputah.com/): Main landing page with service overview, installation gallery, quote request form, contact details, and Utah LED/underglow legality guide.
+- [Home (Markdown)](https://lightinuputah.com/index.md): Clean Markdown copy of the Lightin' Up Utah homepage.
+
+## Sections
+
+- [Services](https://lightinuputah.com/#services): Full LED systems, custom headlight modifications, starlight headliners and interior ambient lighting, and exterior underglow installations.
+- [Gallery](https://lightinuputah.com/#gallery): Photos of recent custom car lighting projects across Salt Lake City, Utah.
+- [Contact & Quotes](https://lightinuputah.com/#contact): Free estimate requests via the contact form, email at info@lightinuputah.com, or Instagram DM.
+- [Utah LED & Underglow Legality](https://lightinuputah.com/#legality): Summary of Utah Code §41-6a-1616 rules on permitted colors, prohibited red/blue emergency colors, and steady vs. flashing operation.

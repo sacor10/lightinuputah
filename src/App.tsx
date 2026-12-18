@@ -70,7 +70,7 @@ const App: React.FC = () => {
               style={{ display: 'block' }}
             />
           </div>
-          <nav className="header-nav">
+          <nav className="header-nav" aria-label="Main navigation">
             <div className="container">
               <a href="#services">Services</a>
               <a href="#gallery">Gallery</a>
@@ -99,8 +99,10 @@ const App: React.FC = () => {
         </video>
         <div className="hero-overlay"></div>
         <div className="container hero-content">
-          <h1 className="hero-title">Professional LED Car Lighting Installation</h1>
-          <p className="hero-subtitle">Transform your vehicle with custom LED lighting solutions in Salt Lake City, Utah</p>
+          <h1 className="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
+          <p className="hero-subtitle">
+            Lightin&apos; Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+          </p>
         </div>
       </section>
 
@@ -116,7 +118,7 @@ const App: React.FC = () => {
 
       <section className="about">
         <div className="container">
-          <h3>We are Lightin' Up Utah!</h3>
+          <h2>We are Lightin' Up Utah!</h2>
           <p>Vehicle lighting installers specializing in full LED systems, headlights, interior lighting, underglow, and everything in between.</p>
           <a href="#contact" className="cta-button">Get a Quote</a>
         </div>
@@ -159,7 +161,9 @@ const App: React.FC = () => {
           <h2>Get In Touch</h2>
           <div className="contact-content">
             <div className="contact-form-section">
-              <ContactForm />
+              <ErrorBoundary>
+                <ContactForm />
+              </ErrorBoundary>
             </div>
             <div className="contact-info">
               <h3>Contact Information</h3>

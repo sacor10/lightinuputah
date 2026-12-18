@@ -1,0 +1,68 @@
+---
+title: "Lightin Up Utah - Professional LED Car Lighting Installation"
+description: "Professional LED car lighting installation services in Salt Lake City, Utah. Custom LED systems, headlights, interior lighting, and underglow installations."
+url: https://lightinuputah.com/
+---
+
+# Professional LED Car Lighting Installation in Salt Lake City, Utah
+
+Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+
+## About Lightin' Up Utah
+
+We are Lightin' Up Utah! Vehicle lighting installers in Salt Lake City, Utah specializing in full LED systems, headlights, interior lighting, underglow, and everything in between.
+
+- [Services](https://lightinuputah.com/#services)
+- [Gallery](https://lightinuputah.com/#gallery)
+- [Contact](https://lightinuputah.com/#contact)
+- [Utah LED Legality Disclaimer](https://lightinuputah.com/#legality)
+
+## Our Services
+
+### Full LED Systems
+
+Complete LED lighting system installations for your vehicle.
+
+### Headlights
+
+Custom headlight modifications and LED upgrades.
+
+### Starlights/Interior Lights
+
+Interior lighting solutions including starlight headliners and ambient cabin lighting.
+
+### Underglow/Exterior Lights
+
+Exterior lighting including underglow and accent lighting.
+
+## Gallery
+
+Check out our latest custom automotive LED lighting installations across Salt Lake City, Utah, including fiber-optic starlight headliners, custom RGB headlights, interior ambient lighting kits, full vehicle LED systems, and exterior underglow at [lightinuputah.com/#gallery](https://lightinuputah.com/#gallery).
+
+## Get In Touch
+
+Ready to light up your ride? Send us a message or request a quote.
+
+- **Location:** Salt Lake City, Utah
+- **Email:** info@lightinuputah.com
+- **Instagram:** [@lightinuputah](https://www.instagram.com/lightinuputah/)
+- **Website:** [https://lightinuputah.com/#contact](https://lightinuputah.com/#contact)
+
+## Is underglow or LED lighting on my vehicle legal?
+
+LED underglow, accent lights, and interior lighting on your vehicle are **not specifically banned** in Utah. Under [Utah Code §41-6a-1616](https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S1616.html), the law prohibits certain colors and flashing lights on non-emergency vehicles, but there is no specific prohibition against underglow or LED accent lighting on cars and trucks.
+
+### Restricted on Non-Emergency Vehicles
+
+- **Red and blue lights** — reserved for emergency vehicles.
+- **Flashing, rotating, or strobing lights** — not permitted while driving on public roads.
+- **Lights that impersonate emergency vehicles** — any configuration that could be mistaken for law enforcement or emergency services.
+
+### Tips for Staying Legal
+
+- Avoid **red and blue** colors on exterior lighting.
+- Turn off any **flashing or strobing modes** while driving on public roads.
+- Keep underglow and accent lights in **legal colors** like green, white, amber, or purple.
+- Make sure your lighting **does not obstruct** required vehicle lights (headlights, brake lights, turn signals).
+
+*Disclaimer: This information is provided for general reference only and does not constitute legal advice. Laws can change — always verify current regulations with local authorities.*

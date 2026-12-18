@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import ReCAPTCHA from 'react-google-recaptcha';
 import './ContactForm.css';
 import { API_ENDPOINTS } from '../constants';
@@ -19,6 +19,35 @@ const ContactForm: React.FC = () => {
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [isNonGmailWarningDismissed, setIsNonGmailWarningDismissed] = useState(false);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const recaptchaContainerRef = useRef<HTMLDivElement>(null);
+  const recaptchaSiteKey = (process.env.REACT_APP_RECAPTCHA_SITE_KEY || '').trim();
+
+  // Ensure dynamically injected reCAPTCHA fields (e.g. g-recaptcha-response) have accessible labels
+  useEffect(() => {
+    const container = recaptchaContainerRef.current;
+    if (!container) return;
+
+    const labelRecaptchaFields = () => {
+      const fields = container.querySelectorAll('textarea, input, select');
+      fields.forEach((field) => {
+        if (!field.getAttribute('aria-label')) {
+          field.setAttribute('aria-label', 'Security verification response');
+        }
+        if (!field.getAttribute('title')) {
+          field.setAttribute('title', 'Security verification response');
+        }
+      });
+    };
+
+    labelRecaptchaFields();
+
+    const observer = new MutationObserver(() => {
+      labelRecaptchaFields();
+    });
+    observer.observe(container, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
+  }, []);
 
   // Format phone number for display: (xxx) xxx-xxxx
   const formatPhoneNumber = (digits: string): string => {
@@ -205,6 +234,7 @@ const ContactForm: React.FC = () => {
             type="text"
             id="name"
             name="name"
+            autoComplete="name"
             value={formData.name}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -227,6 +257,7 @@ const ContactForm: React.FC = () => {
             type="email"
             id="email"
             name="email"
+            autoComplete="email"
             value={formData.email}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -262,6 +293,8 @@ const ContactForm: React.FC = () => {
             type="tel"
             id="phone"
             name="phone"
+            autoComplete="tel"
+            placeholder="(801) 555-0123"
             value={getPhoneDisplayValue()}
             onChange={handleInputChange}
             onBlur={handleBlur}
@@ -298,12 +331,21 @@ const ContactForm: React.FC = () => {
           )}
         </div>
 
-        <div className="recaptcha-container">
-          <ReCAPTCHA
-            ref={recaptchaRef}
-            sitekey={process.env.REACT_APP_RECAPTCHA_SITE_KEY || ''}
-            onChange={handleRecaptchaChange}
-          />
+        <div className="recaptcha-container" ref={recaptchaContainerRef}>
+          <label htmlFor="g-recaptcha-response" className="sr-only">
+            Security verification response
+          </label>
+          {recaptchaSiteKey.length > 0 ? (
+            <ReCAPTCHA
+              ref={recaptchaRef}
+              sitekey={recaptchaSiteKey}
+              onChange={handleRecaptchaChange}
+            />
+          ) : (
+            <p className="hint-text">
+              Security verification is unavailable in this environment. Please email info@lightinuputah.com for a quote.
+            </p>
+          )}
         </div>
 
         <button

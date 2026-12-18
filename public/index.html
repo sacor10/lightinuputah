@@ -25,19 +25,23 @@
     <meta name="twitter:description" content="Professional LED car lighting installation services in Salt Lake City, Utah. Custom LED systems, headlights, interior lighting, and underglow installations." />
     <meta name="twitter:image" content="https://lightinuputah.com/lightin-up-utah-icon-512.png" />
 
-    <!-- Canonical URL -->
+    <!-- Canonical & Agent Discovery Links -->
     <link rel="canonical" href="https://lightinuputah.com/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site overview for language models" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version of homepage" />
+
+    <!-- Search for Agents discovery -->
+    <meta name="agent:instructions" content="Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown." />
+    <meta name="agent:endpoint" content="https://lightinuputah.com/.well-known/search?q={query}" />
+    <meta name="agent:method" content="GET" />
+    <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/" />
 
     <!-- Performance optimizations -->
     <link rel="preconnect" href="https://images.ctfassets.net" />
     <link rel="preconnect" href="https://api.contentful.com" />
     <link rel="dns-prefetch" href="https://images.ctfassets.net" />
     <link rel="dns-prefetch" href="https://api.contentful.com" />
-    
-    
-    <!-- Preload critical resources -->
-    <!-- Removed redundant preloads for main.js and main.css as they're handled by React build process -->
-    
+
     <!-- Critical CSS inline -->
     <style>
       /* Critical rendering path CSS */
@@ -49,71 +53,180 @@
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
-      
+
       .App {
         text-align: center;
       }
-      
+
       .header {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #050515;
         color: white;
         padding: 1rem 0;
         position: sticky;
         top: 0;
         z-index: 1000;
       }
-      
+
       .container {
         max-width: 1200px;
         margin: 0 auto;
         padding: 0 1rem;
       }
-      
+
       /* Loading skeleton styles */
       .skeleton {
         background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
         background-size: 200% 100%;
         animation: shimmer 1.5s infinite;
       }
-      
+
       @keyframes shimmer {
         0% { background-position: -200% 0; }
         100% { background-position: 200% 0; }
       }
     </style>
-    
+
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/lightin-up-utah-icon-192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    
-    <!-- LocalBusiness structured data -->
+
+    <!-- Structured Data (LocalBusiness, WebSite, FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "name": "Lightin Up Utah",
-      "description": "Professional LED car lighting installation services in Salt Lake City, Utah. Custom LED systems, headlights, interior lighting, and underglow installations.",
-      "image": [
-        "https://images.ctfassets.net/t1sp0p547p5j/rvfApbXfEcNYJT4s1Vh2g/9347bd04d7099c194fb3892ab7d11f64/IMG_20230707_211746.jpg",
-        "https://images.ctfassets.net/t1sp0p547p5j/4kQds2wySLk3V3AXDtGfg/a993c7e025f09ddb1423b463af2c23b6/IMG_20221003_082011.jpg",
-        "https://images.ctfassets.net/t1sp0p547p5j/D9QR2wzRQfFdSlkpZF1TX/038fe525655431b519c48b140ec4d1e7/image.png",
-        "https://images.ctfassets.net/t1sp0p547p5j/3TcMZXZofb9C7qhXHXFhJr/120ed07baccaed1ba585d44297cb7eff/FB_IMG_1636844406578.jpg"
-      ],
-      "priceRange": "$$ - Contact for estimate",
-      "url": "https://lightinuputah.com",
-      "areaServed": {
-        "@type": "City",
-        "name": "Salt Lake City",
-        "addressRegion": "UT"
-      },
-      "sameAs": [
-        "https://www.instagram.com/lightinuputah/"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "info@lightinuputah.com",
-        "contactType": "customer service"
-      }
+      "@graph": [
+        {
+          "@type": ["LocalBusiness", "AutomotiveBusiness"],
+          "@id": "https://lightinuputah.com/#business",
+          "name": "Lightin' Up Utah",
+          "alternateName": "Lightin Up Utah",
+          "description": "Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.",
+          "url": "https://lightinuputah.com/",
+          "logo": "https://lightinuputah.com/lightin-up-utah-icon-512.png",
+          "image": [
+            "https://lightinuputah.com/lightin-up-utah-icon-512.png",
+            "https://lightinuputah.com/gwagon-starlight-poster.jpg"
+          ],
+          "email": "info@lightinuputah.com",
+          "priceRange": "$$",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Salt Lake City",
+            "addressRegion": "UT",
+            "addressCountry": "US"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 40.7608,
+            "longitude": -111.891
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Salt Lake City",
+            "containedInPlace": {
+              "@type": "State",
+              "name": "Utah"
+            }
+          },
+          "sameAs": [
+            "https://www.instagram.com/lightinuputah/"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "info@lightinuputah.com",
+            "contactType": "customer service",
+            "areaServed": "US-UT",
+            "availableLanguage": "English"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "LED Car Lighting Installation Services",
+            "itemListElement": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Full LED Systems",
+                  "description": "Complete LED lighting system installations for your vehicle."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Custom Headlights",
+                  "description": "Custom headlight modifications and LED upgrades."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Starlight Headliners & Interior Lights",
+                  "description": "Interior lighting solutions including starlight headliners and ambient LED lighting."
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Underglow & Exterior Lights",
+                  "description": "Exterior lighting including underglow and accent lighting compliant with Utah law."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://lightinuputah.com/#website",
+          "name": "Lightin' Up Utah",
+          "url": "https://lightinuputah.com/",
+          "publisher": {
+            "@id": "https://lightinuputah.com/#business"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://lightinuputah.com/.well-known/search?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://lightinuputah.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is underglow or LED lighting on my vehicle legal?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "LED underglow, accent lights, and interior lighting on your vehicle are not specifically banned in Utah. Under Utah Code §41-6a-1616, the law prohibits red and blue lights reserved for emergency vehicles, flashing, rotating, or strobing lights while driving on public roads, and lights that impersonate emergency vehicles or obstruct required headlights, brake lights, or turn signals. Steady legal colors such as green, white, amber, or purple are permitted for exterior accent lighting."
+              }
+            }
+          ]
+        }
+      ]
     }
+    </script>
+
+    <!-- Google Analytics 4 (set REACT_APP_GA_MEASUREMENT_ID in Netlify environment variables) -->
+    <script>
+      (function() {
+        var gaId = '%REACT_APP_GA_MEASUREMENT_ID%';
+        if (gaId && gaId.indexOf('REACT_APP_') === -1 && /^G-[A-Z0-9]+$/i.test(gaId)) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
+          document.head.appendChild(s);
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){window.dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', gaId);
+        }
+      })();
     </script>
 
     <!-- Performance monitoring -->
@@ -127,17 +240,140 @@
         }
       });
     </script>
-    
+
     <title>Lightin Up Utah - Professional LED Car Lighting Installation</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to run the interactive slideshow, gallery filter, and quote form.</noscript>
     <div id="root">
-      <!-- Loading fallback for users with JavaScript disabled -->
-      <div style="text-align: center; padding: 2rem;">
-        <h1>Lightin Up Utah</h1>
-        <p>Professional LED Car Lighting Installation in Salt Lake City, Utah</p>
-        <p>Please enable JavaScript to view the full website.</p>
+      <div class="App">
+        <a href="#main-content" class="skip-link">Skip to main content</a>
+        <header class="header">
+          <div class="header-flex">
+            <div class="header-image-container">
+              <img src="%PUBLIC_URL%/lightin-up-utah-icon-192.png" alt="Lightin' Up Utah" class="header-logo-image" width="110" height="110" />
+            </div>
+            <nav class="header-nav" aria-label="Main navigation">
+              <div class="container">
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+                <a href="#legality" class="nav-disclaimer">Disclaimer</a>
+              </div>
+            </nav>
+          </div>
+        </header>
+
+        <main id="main-content">
+          <section class="hero">
+            <div class="container hero-content">
+              <h1 class="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
+              <p class="hero-subtitle">
+                Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+              </p>
+            </div>
+          </section>
+
+          <section class="about">
+            <div class="container">
+              <h2>We are Lightin' Up Utah!</h2>
+              <p>Vehicle lighting installers specializing in full LED systems, headlights, interior lighting, underglow, and everything in between.</p>
+              <a href="#contact" class="cta-button">Get a Quote</a>
+            </div>
+          </section>
+
+          <section id="services" class="services">
+            <div class="container">
+              <h2>Our Services</h2>
+              <div class="services-grid">
+                <div class="service-card">
+                  <h3>Full LED Systems</h3>
+                  <p>Complete LED lighting system installations for your vehicle</p>
+                </div>
+                <div class="service-card">
+                  <h3>Headlights</h3>
+                  <p>Custom headlight modifications and LED upgrades</p>
+                </div>
+                <div class="service-card">
+                  <h3>Starlights/Interior Lights</h3>
+                  <p>Interior lighting solutions including starlight headliners</p>
+                </div>
+                <div class="service-card">
+                  <h3>Underglow/Exterior Lights</h3>
+                  <p>Exterior lighting including underglow and accent lighting</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="gallery" class="gallery">
+            <div class="container">
+              <h2>Gallery</h2>
+              <p>Check out our latest custom automotive LED lighting installations across Salt Lake City, Utah, including fiber-optic starlight headliners, custom RGB headlights, interior ambient lighting kits, full vehicle LED systems, and exterior underglow.</p>
+            </div>
+          </section>
+
+          <section id="contact" class="contact">
+            <div class="container">
+              <h2>Get In Touch</h2>
+              <div class="contact-content">
+                <div class="contact-form-section">
+                  <h3>Ready to light up your ride? Send us a message!</h3>
+                  <p>Request an estimate for custom LED lighting installation by emailing <a href="mailto:info@lightinuputah.com">info@lightinuputah.com</a> or messaging us on Instagram.</p>
+                </div>
+                <div class="contact-info">
+                  <h3>Contact Information</h3>
+                  <p><strong>Location:</strong> Salt Lake City, Utah</p>
+                  <p><strong>Email:</strong> <a href="mailto:info@lightinuputah.com">info@lightinuputah.com</a></p>
+                  <p><strong>Instagram:</strong> <a href="https://www.instagram.com/lightinuputah/" target="_blank" rel="noopener noreferrer">@lightinuputah</a></p>
+                  <p><a href="https://www.instagram.com/lightinuputah/" target="_blank" rel="noopener noreferrer">Hit me up on Instagram! &rarr;</a></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="legality" class="legality">
+            <div class="container">
+              <h2>Is underglow or LED lighting on my vehicle legal?</h2>
+              <p class="legality-intro">
+                LED underglow, accent lights, and interior lighting on your vehicle are <strong class="legality-highlight-green">not specifically banned</strong> in Utah.
+                Under <strong><a href="https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S1616.html" target="_blank" rel="noopener noreferrer">Utah Code §41-6a-1616</a></strong>, the law prohibits certain colors and flashing lights on non-emergency vehicles,
+                but there is no specific prohibition against underglow or LED accent lighting on cars and trucks.
+              </p>
+              <div class="legality-cards">
+                <div class="legality-card legality-card-restricted">
+                  <h3>Restricted on Non-Emergency Vehicles</h3>
+                  <ul>
+                    <li><strong>Red and blue lights</strong> — reserved for emergency vehicles</li>
+                    <li><strong>Flashing, rotating, or strobing lights</strong> — not permitted while driving on public roads</li>
+                    <li><strong>Lights that impersonate emergency vehicles</strong> — any configuration that could be mistaken for law enforcement or emergency services</li>
+                  </ul>
+                </div>
+                <div class="legality-card legality-card-tips">
+                  <h3>Tips for Staying Legal</h3>
+                  <ul>
+                    <li>Avoid <strong>red and blue</strong> colors on exterior lighting</li>
+                    <li>Turn off any <strong>flashing or strobing modes</strong> while driving on public roads</li>
+                    <li>Keep underglow and accent lights in <strong>legal colors</strong> like green, white, amber, or purple</li>
+                    <li>Make sure your lighting <strong>does not obstruct</strong> required vehicle lights (headlights, brake lights, turn signals)</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="legality-link">
+                Read the full statute: <a href="https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S1616.html" target="_blank" rel="noopener noreferrer">Utah Code §41-6a-1616</a>
+              </p>
+              <p class="legality-disclaimer">
+                <em>This information is provided for general reference only and does not constitute legal advice. Laws can change — always verify current regulations with local authorities.</em>
+              </p>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="container">
+            <p>&copy; 2025 LightinUpUtah - Professional LED Car Lighting Installation</p>
+          </div>
+        </footer>
       </div>
     </div>
   </body>

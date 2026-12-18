@@ -10,6 +10,10 @@ Your Netlify function needs these 3 environment variables:
 2. **RECAPTCHA_SECRET_KEY** - For server-side reCAPTCHA verification  
 3. **REACT_APP_RECAPTCHA_SITE_KEY** - For client-side reCAPTCHA display
 
+## Optional Environment Variables
+
+4. **REACT_APP_GA_MEASUREMENT_ID** - Google Analytics 4 Measurement ID (e.g., `G-XXXXXXXXXX`) injected into `public/index.html` at build time for traffic and AI referral tracking
+
 ## How to Check in Netlify
 
 ### Option 1: Netlify Dashboard
