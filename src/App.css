@@ -50,10 +50,26 @@ body {
   align-items: center;
   overflow: hidden;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
+  will-change: height;
   transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Constant-height placeholder so the header's size change never reflows the page */
+.header-spacer {
+  height: 220px;
+}
+
+body {
+  overflow-anchor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header, .header-image-container { transition: none !important; }
 }
 
 .header.shrunk {
@@ -664,6 +680,10 @@ body {
     padding: 10px 0;
   }
   
+  .header-spacer {
+    height: 190px;
+  }
+
   .header {
     height: 190px;
     padding: 0;

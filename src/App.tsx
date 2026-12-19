@@ -82,7 +82,8 @@ const App: React.FC = () => {
           </nav>
         </div>
       </header>
-      {/* Invisible sentinel — when it scrolls behind the sticky header, the header shrinks */}
+      <div className="header-spacer" aria-hidden="true" />
+      {/* Invisible sentinel — fixed document position, independent of header size */}
       <div ref={sentinelRef} aria-hidden="true" style={{ height: 1, marginTop: -1 }} />
 
       <main id="main-content">
