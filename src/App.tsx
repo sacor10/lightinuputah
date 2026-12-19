@@ -103,7 +103,7 @@ const App: React.FC = () => {
         <div className="container hero-content">
           <h1 className="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
           <p className="hero-subtitle">
-            Lightin&apos; Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+            Lightin&apos; Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front, with 4 custom service packages and free quotes in 2026.
           </p>
           <p className="hero-facts">
             Offering 4 custom LED service packages—installed to 2026 Utah Code §41-6a-1616 road-legal guidelines—with free quotes in Salt Lake City.

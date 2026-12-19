@@ -6,7 +6,7 @@ const PASSAGES = [
     body: [
       "### Professional LED Car Lighting Installation in Salt Lake City, Utah",
       "",
-      "Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.",
+      "Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front, with 4 custom service packages and free quotes in 2026.",
       "",
       "We are vehicle lighting installers specializing in full LED systems, headlights, interior lighting, underglow, and everything in between."
     ].join('\n'),

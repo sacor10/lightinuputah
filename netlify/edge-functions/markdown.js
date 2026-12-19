@@ -6,7 +6,7 @@ url: https://lightinuputah.com/
 
 # Professional LED Car Lighting Installation in Salt Lake City, Utah
 
-Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front, with 4 custom service packages and free quotes in 2026.
 
 Offering 4 custom LED service packages—installed to 2026 Utah Code §41-6a-1616 road-legal guidelines—with free quotes in Salt Lake City.
 
