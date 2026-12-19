@@ -4,6 +4,7 @@ import './ContactForm.css';
 import { API_ENDPOINTS } from '../constants';
 import { validateEmail, validateField, validateForm, validatePhone, isGmailEmail } from '../utils/validation';
 import { ContactFormData, ValidationErrors } from '../types';
+import { trackLeadSubmission } from '../utils/analytics';
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -141,6 +142,7 @@ const ContactForm: React.FC = () => {
       });
 
       if (response.ok) {
+        trackLeadSubmission('contact_form');
         setSubmitStatus('success');
         setFormData({ name: '', email: '', phone: '', message: '' });
         setValidationErrors({});

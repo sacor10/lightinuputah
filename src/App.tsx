@@ -6,6 +6,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import LaserBackground from './components/LaserBackground';
 import { ReactComponent as LogoSvg } from './images/logo.svg';
 import { useIsMobile } from './hooks/useIsMobile';
+import { trackServiceSelect } from './utils/analytics';
 
 // Lazy load heavy components
 const Gallery = React.lazy(() => import('./components/Gallery'));
@@ -36,6 +37,7 @@ const App: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const handleServiceClick = useCallback((category: string) => {
+    trackServiceSelect(category);
     setSelectedCategory(category);
     document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
@@ -102,6 +104,9 @@ const App: React.FC = () => {
           <h1 className="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
           <p className="hero-subtitle">
             Lightin&apos; Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+          </p>
+          <p className="hero-facts">
+            Offering 4 custom LED service packages—installed to 2026 Utah Code §41-6a-1616 road-legal guidelines—with free quotes in Salt Lake City.
           </p>
         </div>
       </section>

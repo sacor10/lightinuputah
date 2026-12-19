@@ -250,6 +250,16 @@ body {
   text-shadow: 2px 2px 8px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.7);
 }
 
+.hero-facts {
+  font-size: 1.05rem;
+  max-width: 800px;
+  margin: -1rem auto 2rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  font-weight: 500;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.7);
+}
+
 .hero-info {
   max-width: 600px;
   margin: 0 auto;

@@ -211,21 +211,86 @@
     }
     </script>
 
-    <!-- Google Analytics 4 (set REACT_APP_GA_MEASUREMENT_ID in Netlify environment variables) -->
+    <!-- Google Analytics 4 with AI Assistant attribution & generate_lead conversion tracking -->
     <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      window.gtag = gtag;
       (function() {
         var gaId = '%REACT_APP_GA_MEASUREMENT_ID%';
+        var aiHosts = [
+          { host: 'chatgpt.com', name: 'chatgpt' },
+          { host: 'chat.openai.com', name: 'chatgpt' },
+          { host: 'perplexity.ai', name: 'perplexity' },
+          { host: 'claude.ai', name: 'claude' },
+          { host: 'gemini.google.com', name: 'gemini' },
+          { host: 'copilot.microsoft.com', name: 'copilot' },
+          { host: 'grok.com', name: 'grok' }
+        ];
+        var ref = (document.referrer || '').toLowerCase();
+        var params = new URLSearchParams(window.location.search || '');
+        var utmSource = (params.get('utm_source') || '').toLowerCase();
+        var detectedAi = '';
+        var matchedHost = '';
+        for (var i = 0; i < aiHosts.length; i++) {
+          if (ref.indexOf(aiHosts[i].host) !== -1 || utmSource.indexOf(aiHosts[i].host) !== -1 || utmSource === aiHosts[i].name) {
+            detectedAi = aiHosts[i].name;
+            matchedHost = aiHosts[i].host;
+            try { window.sessionStorage.setItem('ai_assistant_source', detectedAi); } catch (e) {}
+            break;
+          }
+        }
+        if (!detectedAi) {
+          try { detectedAi = window.sessionStorage.getItem('ai_assistant_source') || ''; } catch (e) {}
+        }
+
         if (gaId && gaId.indexOf('REACT_APP_') === -1 && /^G-[A-Z0-9]+$/i.test(gaId)) {
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
           document.head.appendChild(s);
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){window.dataLayer.push(arguments);}
-          window.gtag = gtag;
-          gtag('js', new Date());
-          gtag('config', gaId);
+          window.gtag('js', new Date());
+          var cfg = detectedAi
+            ? {
+                ai_assistant: detectedAi,
+                traffic_source_category: 'AI Assistants',
+                campaign_source: matchedHost || detectedAi,
+                campaign_medium: 'ai_assistant'
+              }
+            : {};
+          window.gtag('config', gaId, cfg);
+          if (matchedHost) {
+            window.gtag('event', 'ai_assistant_visit', {
+              ai_assistant: detectedAi,
+              ai_source: matchedHost,
+              channel_group: 'AI Assistants'
+            });
+          }
         }
+
+        window.trackLead = function(leadSource) {
+          var payload = {
+            currency: 'USD',
+            value: 1,
+            lead_source: leadSource || 'contact_form'
+          };
+          if (detectedAi) {
+            payload.ai_assistant = detectedAi;
+            payload.channel_group = 'AI Assistants';
+          }
+          window.gtag('event', 'generate_lead', payload);
+        };
+
+        document.addEventListener('click', function(e) {
+          var target = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+          if (!target) return;
+          var href = (target.getAttribute('href') || '').toLowerCase();
+          if (href.indexOf('mailto:info@lightinuputah.com') === 0) {
+            window.trackLead('email_link');
+          } else if (href.indexOf('instagram.com/direct/') !== -1) {
+            window.trackLead('instagram_dm');
+          }
+        });
       })();
     </script>
 
@@ -244,7 +309,6 @@
     <title>Lightin Up Utah - Professional LED Car Lighting Installation</title>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run the interactive slideshow, gallery filter, and quote form.</noscript>
     <div id="root">
       <div class="App">
         <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -270,6 +334,9 @@
               <h1 class="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
               <p class="hero-subtitle">
                 Lightin' Up Utah installs custom automotive LED lighting—including starlight headliners, custom headlights, interior ambient lighting, full LED systems, and legal underglow—for cars, trucks, and SUVs across Salt Lake City and the Wasatch Front.
+              </p>
+              <p class="hero-facts">
+                Offering 4 custom LED service packages—installed to 2026 Utah Code §41-6a-1616 road-legal guidelines—with free quotes in Salt Lake City.
               </p>
             </div>
           </section>
