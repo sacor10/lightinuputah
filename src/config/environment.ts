@@ -23,13 +23,13 @@ const getEnvironmentConfig = (): EnvironmentConfig => {
   const accessToken = process.env.REACT_APP_CONTENTFUL_ACCESS_TOKEN;
   
   if (!spaceId || !accessToken) {
-    throw new Error('Required Contentful environment variables are not set');
+    console.warn('Contentful environment variables are not set; gallery content will be unavailable.');
   }
 
   return {
     // Contentful
-    CONTENTFUL_SPACE_ID: spaceId,
-    CONTENTFUL_ACCESS_TOKEN: accessToken,
+    CONTENTFUL_SPACE_ID: spaceId ?? '',
+    CONTENTFUL_ACCESS_TOKEN: accessToken ?? '',
     
       // Netlify
   NETLIFY_SITE_ID: process.env.REACT_APP_NETLIFY_SITE_ID || 'lightin-up-utah',

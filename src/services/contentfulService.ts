@@ -1,4 +1,5 @@
 import { createClient } from 'contentful';
+import { normalizeContentfulUrl } from '../utils/imageUtils';
 import { logger } from '../utils/logger';
 
 const SPACE_ID = process.env.REACT_APP_CONTENTFUL_SPACE_ID;
@@ -89,9 +90,7 @@ class ContentfulService {
       const items: ProcessedItem[] = response.items.map((item: ContentfulItem) => ({
         id: item.sys.id,
         title: item.fields.title,
-        imageUrl: item.fields.image.fields.file.url.startsWith('http')
-          ? item.fields.image.fields.file.url
-          : `https:${item.fields.image.fields.file.url}`,
+        imageUrl: normalizeContentfulUrl(item.fields.image.fields.file.url),
         category: item.fields.category,
         description: item.fields.description
       }));

@@ -7,6 +7,7 @@ import { logger } from '../utils/logger';
 import { GALLERY_CONFIG, TOUCH_CONFIG } from '../constants';
 import ImageOptimizer from './ImageOptimizer';
 import './Gallery.css';
+import { normalizeContentfulUrl } from '../utils/imageUtils';
 
 
 
@@ -103,9 +104,7 @@ const Gallery: React.FC<GalleryProps> = ({ selectedCategory, onCategoryApplied }
         const prevIdx = idx <= 0 ? displayedItems.length - 1 : idx - 1;
         const prev = displayedItems[prevIdx];
         if (prev) {
-          const url = prev.fields.image.fields.file.url.startsWith('http')
-            ? prev.fields.image.fields.file.url
-            : `https:${prev.fields.image.fields.file.url}`;
+          const url = normalizeContentfulUrl(prev.fields.image.fields.file.url);
           setFullscreenImage({ url, title: prev.fields.title, index: prevIdx });
         }
         e.preventDefault();
@@ -116,9 +115,7 @@ const Gallery: React.FC<GalleryProps> = ({ selectedCategory, onCategoryApplied }
         const nextIdx = idx >= displayedItems.length - 1 ? 0 : idx + 1;
         const next = displayedItems[nextIdx];
         if (next) {
-          const url = next.fields.image.fields.file.url.startsWith('http')
-            ? next.fields.image.fields.file.url
-            : `https:${next.fields.image.fields.file.url}`;
+          const url = normalizeContentfulUrl(next.fields.image.fields.file.url);
           setFullscreenImage({ url, title: next.fields.title, index: nextIdx });
         }
         e.preventDefault();
@@ -197,18 +194,14 @@ const Gallery: React.FC<GalleryProps> = ({ selectedCategory, onCategoryApplied }
           const prevIdx = fullscreenImage.index <= 0 ? displayedItems.length - 1 : fullscreenImage.index - 1;
           const prev = displayedItems[prevIdx];
           if (prev) {
-            const url = prev.fields.image.fields.file.url.startsWith('http')
-              ? prev.fields.image.fields.file.url
-              : `https:${prev.fields.image.fields.file.url}`;
+            const url = normalizeContentfulUrl(prev.fields.image.fields.file.url);
             setFullscreenImage({ url, title: prev.fields.title, index: prevIdx });
           }
         } else if (deltaX < -minSwipe && fullscreenImage) {
           const nextIdx = fullscreenImage.index >= displayedItems.length - 1 ? 0 : fullscreenImage.index + 1;
           const next = displayedItems[nextIdx];
           if (next) {
-            const url = next.fields.image.fields.file.url.startsWith('http')
-              ? next.fields.image.fields.file.url
-              : `https:${next.fields.image.fields.file.url}`;
+            const url = normalizeContentfulUrl(next.fields.image.fields.file.url);
             setFullscreenImage({ url, title: next.fields.title, index: nextIdx });
           }
         }
@@ -318,9 +311,7 @@ const Gallery: React.FC<GalleryProps> = ({ selectedCategory, onCategoryApplied }
         <>
           <div className="gallery-grid">
             {displayedItems.map((item, index) => {
-              const imageUrl = item.fields.image.fields.file.url.startsWith('http')
-                ? item.fields.image.fields.file.url
-                : `https:${item.fields.image.fields.file.url}`;
+              const imageUrl = normalizeContentfulUrl(item.fields.image.fields.file.url);
               return (
                 <button
                   type="button"

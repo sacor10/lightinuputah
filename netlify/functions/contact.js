@@ -32,6 +32,10 @@ async function verifyRecaptcha(token) {
   }
 }
 
+const escapeHtml = s => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 exports.handler = async (event, context) => {
   // Enable CORS
   const headers = {
@@ -123,17 +127,17 @@ exports.handler = async (event, context) => {
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #333;">New Contact Form Submission</h2>
         <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           <p><strong>Phone:</strong> ${phoneDigitsOnly.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3')}</p>
           <p><strong>Message:</strong></p>
           <div style="background: white; padding: 15px; border-radius: 5px; margin-top: 10px;">
-            ${message.replace(/\n/g, '<br>')}
+            ${escapeHtml(message).replace(/\n/g, '<br>')}
           </div>
         </div>
         <p style="color: #666; font-size: 14px;">
           This message was sent from the Lightin Up Utah contact form. 
-          You can reply directly to this email to respond to ${name}.
+          You can reply directly to this email to respond to ${escapeHtml(name)}.
         </p>
       </div>
     `;
@@ -147,13 +151,13 @@ exports.handler = async (event, context) => {
     customerReceiptEmail.htmlContent = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
         <h2 style="color: #333;">Thank you for contacting Lightin Up Utah!</h2>
-        <p>Hi ${name},</p>
+        <p>Hi ${escapeHtml(name)},</p>
         <p>Thank you for reaching out to us about your LED lighting project. We've received your message and will get back to you as soon as possible.</p>
         
         <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
           <h3 style="margin-top: 0;">Your Message:</h3>
           <div style="background: white; padding: 15px; border-radius: 5px;">
-            ${message.replace(/\n/g, '<br>')}
+            ${escapeHtml(message).replace(/\n/g, '<br>')}
           </div>
         </div>
         
