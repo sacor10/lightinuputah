@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect, useRef, useState, useCallback } from 'react';
+import React, { Suspense, useLayoutEffect, useRef, useState, useCallback } from 'react';
 
 import './App.css';
 import ContactForm from './components/ContactForm';
@@ -32,8 +32,7 @@ const GallerySkeleton: React.FC = () => (
 
 const App: React.FC = () => {
   const isMobile = useIsMobile();
-  const sentinelRef = useRef<HTMLDivElement>(null);
-  const [isShrunk, setIsShrunk] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const handleServiceClick = useCallback((category: string) => {
@@ -42,35 +41,53 @@ const App: React.FC = () => {
     document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  // Intersection Observer: when the sentinel scrolls out of view, shrink the header
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
+  // Scroll-linked collapsing header: collapses 1:1 with scrollY so bottom edge meets hero
+  useLayoutEffect(() => {
+    const header = headerRef.current;
+    if (!header) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        // Sentinel not visible → user has scrolled past it → shrink
-        setIsShrunk(!entry.isIntersecting);
-      },
-      { threshold: 0 }
-    );
+    let lastProgress = -1;
+    const updateHeader = () => {
+      const collapseRange = window.innerWidth <= 768 ? 130 : 110;
+      const scrollTop = Math.max(0, window.scrollY);
+      const progress = Math.min(1, scrollTop / collapseRange);
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      header.style.setProperty('--scroll-progress', progress.toFixed(4));
+      header.classList.toggle('shrunk', progress >= 0.99);
+    };
 
-    observer.observe(sentinel);
-    return () => observer.disconnect();
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('resize', updateHeader, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateHeader);
+      window.removeEventListener('resize', updateHeader);
+    };
   }, []);
 
   return (
     <div className="App">
       <a href="#main-content" className="skip-link">Skip to main content</a>
-      <header className={`header${isShrunk ? ' shrunk' : ''}`}>
+      <header ref={headerRef} className="header">
         <LaserBackground />
         <div className="header-flex">
           <div className="header-image-container">
-            <LogoSvg
-              aria-label="LightinUpUtah"
-              className="header-logo-image"
-              style={{ display: 'block' }}
-            />
+            <a
+              href="#main-content"
+              className="header-logo-link"
+              aria-label="Lightin' Up Utah — Back to top"
+              onClick={(e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            >
+              <LogoSvg
+                aria-label="LightinUpUtah"
+                className="header-logo-image"
+                style={{ display: 'block' }}
+              />
+            </a>
           </div>
           <nav className="header-nav" aria-label="Main navigation">
             <div className="container">
@@ -83,8 +100,6 @@ const App: React.FC = () => {
         </div>
       </header>
       <div className="header-spacer" aria-hidden="true" />
-      {/* Invisible sentinel — fixed document position, independent of header size */}
-      <div ref={sentinelRef} aria-hidden="true" style={{ height: 1, marginTop: -1 }} />
 
       <main id="main-content">
       <section className="hero">

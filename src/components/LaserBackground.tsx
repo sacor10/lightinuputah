@@ -41,8 +41,11 @@ const BEAMS: Beam[] = [
   { angle: 88, color: '#00ff88', glowColor: 'rgba(0,255,136,0.25)', width: 1.5 },
 ];
 
+const HEADER_MAX_HEIGHT = 220;
+
 const LaserBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const lastSizeRef = useRef<{ w: number; dpr: number }>({ w: 0, dpr: 0 });
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -51,9 +54,12 @@ const LaserBackground: React.FC = () => {
     if (!parent) return;
 
     const dpr = window.devicePixelRatio || 1;
-    const rect = parent.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
+    const w = Math.round(parent.getBoundingClientRect().width);
+    const h = HEADER_MAX_HEIGHT;
+    if (w <= 0) return;
+
+    if (lastSizeRef.current.w === w && lastSizeRef.current.dpr === dpr) return;
+    lastSizeRef.current = { w, dpr };
 
     canvas.width = w * dpr;
     canvas.height = h * dpr;
@@ -146,10 +152,11 @@ const LaserBackground: React.FC = () => {
       ref={canvasRef}
       style={{
         position: 'absolute',
-        top: 0,
+        bottom: 0,
         left: 0,
         width: '100%',
-        height: '100%',
+        height: `${HEADER_MAX_HEIGHT}px`,
+        pointerEvents: 'none',
         zIndex: 0,
       }}
       aria-hidden="true"
