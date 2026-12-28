@@ -6,6 +6,7 @@ import ContentfulService from '../services/contentfulService';
 import { logger } from '../utils/logger';
 import { SLIDESHOW_CONFIG, TOUCH_CONFIG } from '../constants';
 import { SlideshowItem } from '../types';
+import { getContentfulSrcSet, getOptimizedContentfulUrl } from '../utils/imageUtils';
 import './Slideshow.css';
 
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -323,8 +324,12 @@ const Slideshow: React.FC = () => {
                     <div key={item.id} className="slideshow-slide">
                       {isVisible ? (
                         <img 
-                          src={item.imageUrl} 
+                          src={getOptimizedContentfulUrl(item.imageUrl, 800)} 
+                          srcSet={getContentfulSrcSet(item.imageUrl, [400, 800, 1200])}
+                          sizes="100vw"
                           alt={item.title}
+                          loading={index === currentIndex ? 'eager' : 'lazy'}
+                          decoding="async"
                           className="slideshow-image"
                           onClick={() => setFullscreenImage({
                             url: item.imageUrl,
@@ -369,8 +374,11 @@ const Slideshow: React.FC = () => {
             // Desktop: Fade transition
             <div className={`slideshow-slide ${isSwiping ? 'swiping' : ''}`}>
               <img 
-                src={filteredItems[currentIndex]?.imageUrl} 
+                src={filteredItems[currentIndex]?.imageUrl ? getOptimizedContentfulUrl(filteredItems[currentIndex].imageUrl, 1200) : undefined}
+                srcSet={filteredItems[currentIndex]?.imageUrl ? getContentfulSrcSet(filteredItems[currentIndex].imageUrl, [400, 800, 1200, 1600]) : undefined}
+                sizes="(max-width: 1200px) 100vw, 1200px"
                 alt={filteredItems[currentIndex]?.title}
+                decoding="async"
                 className={`slideshow-image ${isTransitioning ? 'fade-out' : 'fade-in'}`}
                 onClick={() => setFullscreenImage({
                   url: filteredItems[currentIndex]?.imageUrl || '',

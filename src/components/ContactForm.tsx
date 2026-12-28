@@ -1,10 +1,12 @@
-import React, { useState, useRef, useEffect } from 'react';
-import ReCAPTCHA from 'react-google-recaptcha';
+import React, { Suspense, useState, useRef, useEffect } from 'react';
+import type ReCAPTCHAInstance from 'react-google-recaptcha';
 import './ContactForm.css';
 import { API_ENDPOINTS } from '../constants';
 import { validateEmail, validateField, validateForm, validatePhone, isGmailEmail } from '../utils/validation';
 import { ContactFormData, ValidationErrors } from '../types';
 import { trackLeadSubmission } from '../utils/analytics';
+
+const ReCAPTCHA = React.lazy(() => import('react-google-recaptcha'));
 
 const ContactForm: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -19,12 +21,39 @@ const ContactForm: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
   const [isNonGmailWarningDismissed, setIsNonGmailWarningDismissed] = useState(false);
-  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [shouldLoadRecaptcha, setShouldLoadRecaptcha] = useState(
+    () => typeof IntersectionObserver === 'undefined'
+  );
+  const recaptchaRef = useRef<ReCAPTCHAInstance>(null);
   const recaptchaContainerRef = useRef<HTMLDivElement>(null);
   const recaptchaSiteKey = (process.env.REACT_APP_RECAPTCHA_SITE_KEY || '').trim();
 
+  // Defer loading Google reCAPTCHA (~400 KB) until the form approaches the viewport or is interacted with
+  useEffect(() => {
+    if (shouldLoadRecaptcha || recaptchaSiteKey.length === 0) return;
+    const container = recaptchaContainerRef.current;
+    if (!container || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadRecaptcha(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadRecaptcha(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [shouldLoadRecaptcha, recaptchaSiteKey]);
+
   // Ensure dynamically injected reCAPTCHA fields (e.g. g-recaptcha-response) have accessible labels
   useEffect(() => {
+    if (!shouldLoadRecaptcha) return;
     const container = recaptchaContainerRef.current;
     if (!container) return;
 
@@ -48,7 +77,7 @@ const ContactForm: React.FC = () => {
     observer.observe(container, { childList: true, subtree: true });
 
     return () => observer.disconnect();
-  }, []);
+  }, [shouldLoadRecaptcha]);
 
   // Format phone number for display: (xxx) xxx-xxxx
   const formatPhoneNumber = (digits: string): string => {
@@ -229,7 +258,13 @@ const ContactForm: React.FC = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="contact-form">
+      <form
+        onSubmit={handleSubmit}
+        onFocus={() => {
+          if (!shouldLoadRecaptcha) setShouldLoadRecaptcha(true);
+        }}
+        className="contact-form"
+      >
         <div className="form-group">
           <label htmlFor="name">Name *</label>
           <input
@@ -338,11 +373,25 @@ const ContactForm: React.FC = () => {
             Security verification response
           </label>
           {recaptchaSiteKey.length > 0 ? (
-            <ReCAPTCHA
-              ref={recaptchaRef}
-              sitekey={recaptchaSiteKey}
-              onChange={handleRecaptchaChange}
-            />
+            shouldLoadRecaptcha ? (
+              <Suspense
+                fallback={
+                  <div className="recaptcha-placeholder" aria-busy="true">
+                    Loading security verification...
+                  </div>
+                }
+              >
+                <ReCAPTCHA
+                  ref={recaptchaRef}
+                  sitekey={recaptchaSiteKey}
+                  onChange={handleRecaptchaChange}
+                />
+              </Suspense>
+            ) : (
+              <div className="recaptcha-placeholder">
+                Security verification loads when you interact with the form.
+              </div>
+            )
           ) : (
             <p className="hint-text">
               Security verification is unavailable in this environment. Please email info@lightinuputah.com for a quote.

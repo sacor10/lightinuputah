@@ -1,10 +1,51 @@
-import { createClient } from 'contentful';
 import { normalizeContentfulUrl } from '../utils/imageUtils';
 import { logger } from '../utils/logger';
 
 const SPACE_ID = process.env.REACT_APP_CONTENTFUL_SPACE_ID;
 const ACCESS_TOKEN = process.env.REACT_APP_CONTENTFUL_ACCESS_TOKEN;
 const CONTENT_TYPE = 'galleryItem';
+const CONTENTFUL_CDN_BASE = 'https://cdn.contentful.com';
+
+interface ContentfulAssetLink {
+  sys?: {
+    id?: string;
+  };
+  fields?: {
+    file?: {
+      url?: string;
+    };
+  };
+}
+
+interface ContentfulRawAsset {
+  sys: {
+    id: string;
+  };
+  fields?: {
+    file?: {
+      url?: string;
+    };
+  };
+}
+
+interface ContentfulRawEntry {
+  sys: {
+    id: string;
+  };
+  fields: {
+    title: string;
+    image?: ContentfulAssetLink;
+    category: string;
+    description?: string;
+  };
+}
+
+interface ContentfulEntriesResponse {
+  items?: ContentfulRawEntry[];
+  includes?: {
+    Asset?: ContentfulRawAsset[];
+  };
+}
 
 interface ContentfulItem {
   sys: {
@@ -34,7 +75,8 @@ interface ProcessedItem {
 
 class ContentfulService {
   private static instance: ContentfulService;
-  private client: any;
+  private spaceId: string;
+  private accessToken: string;
   private cachedData: ProcessedItem[] | null = null;
   private loadingPromise: Promise<ProcessedItem[]> | null = null;
 
@@ -43,10 +85,8 @@ class ContentfulService {
       throw new Error('Contentful environment variables are not set');
     }
 
-    this.client = createClient({
-      space: SPACE_ID,
-      accessToken: ACCESS_TOKEN,
-    });
+    this.spaceId = SPACE_ID;
+    this.accessToken = ACCESS_TOKEN;
   }
 
   public static getInstance(): ContentfulService {
@@ -82,18 +122,49 @@ class ContentfulService {
     logger.log('ContentfulService: Fetching items from Contentful...');
 
     try {
-      const response = await this.client.getEntries({
+      // Direct Content Delivery API fetch avoids bundling the heavy Contentful SDK + axios (~114 KB)
+      // Passing access_token as a query parameter also keeps this a CORS simple GET (no OPTIONS preflight).
+      const params = new URLSearchParams({
         content_type: CONTENT_TYPE,
-        limit: 100
+        limit: '100',
+        include: '1',
+        access_token: this.accessToken,
       });
+      const url = `${CONTENTFUL_CDN_BASE}/spaces/${encodeURIComponent(this.spaceId)}/environments/master/entries?${params.toString()}`;
+      const response = await fetch(url);
 
-      const items: ProcessedItem[] = response.items.map((item: ContentfulItem) => ({
-        id: item.sys.id,
-        title: item.fields.title,
-        imageUrl: normalizeContentfulUrl(item.fields.image.fields.file.url),
-        category: item.fields.category,
-        description: item.fields.description
-      }));
+      if (!response.ok) {
+        throw new Error(`Contentful API request failed with status ${response.status}`);
+      }
+
+      const data: ContentfulEntriesResponse = await response.json();
+
+      const assetUrlById = new Map<string, string>();
+      if (data.includes?.Asset) {
+        for (const asset of data.includes.Asset) {
+          const fileUrl = asset.fields?.file?.url;
+          if (asset.sys?.id && fileUrl) {
+            assetUrlById.set(asset.sys.id, fileUrl);
+          }
+        }
+      }
+
+      const items: ProcessedItem[] = [];
+      for (const item of data.items ?? []) {
+        const rawImageUrl =
+          item.fields?.image?.fields?.file?.url ??
+          (item.fields?.image?.sys?.id ? assetUrlById.get(item.fields.image.sys.id) : undefined);
+
+        if (!rawImageUrl) continue;
+
+        items.push({
+          id: item.sys.id,
+          title: item.fields.title,
+          imageUrl: normalizeContentfulUrl(rawImageUrl),
+          category: item.fields.category,
+          description: item.fields.description,
+        });
+      }
 
       // Sort items alphabetically by title
       items.sort((a, b) => a.title.localeCompare(b.title));
@@ -162,4 +233,4 @@ class ContentfulService {
 }
 
 export default ContentfulService;
-export type { ProcessedItem, ContentfulItem }; 
+export type { ProcessedItem, ContentfulItem };

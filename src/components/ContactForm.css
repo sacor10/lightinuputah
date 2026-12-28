@@ -160,7 +160,15 @@
 .recaptcha-container {
   display: flex;
   justify-content: center;
+  align-items: center;
+  min-height: 78px;
   margin: 1rem 0;
+}
+
+.recaptcha-placeholder {
+  color: #6c757d;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 
 .submit-button {

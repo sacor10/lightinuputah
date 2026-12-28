@@ -11,7 +11,6 @@
       <stop offset="100%" stop-color="#32CD32"/>
     </linearGradient>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Russo+One&amp;display=swap');
       .logo-text {
         font-family: 'Russo One', 'Impact', 'Arial Black', sans-serif;
         font-weight: 900;

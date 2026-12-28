@@ -37,10 +37,24 @@
     <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/" />
 
     <!-- Performance optimizations -->
+    <link rel="preload" as="image" href="%PUBLIC_URL%/gwagon-starlight-poster.jpg" fetchpriority="high" />
     <link rel="preconnect" href="https://images.ctfassets.net" />
-    <link rel="preconnect" href="https://api.contentful.com" />
+    <link rel="preconnect" href="https://cdn.contentful.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://images.ctfassets.net" />
-    <link rel="dns-prefetch" href="https://api.contentful.com" />
+    <link rel="dns-prefetch" href="https://cdn.contentful.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Russo+One&text=LIGHTIN%20UP%20UTAH&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Russo+One&text=LIGHTIN%20UP%20UTAH&display=swap"
+      />
+    </noscript>
 
     <!-- Critical CSS inline -->
     <style>
@@ -244,11 +258,25 @@
           try { detectedAi = window.sessionStorage.getItem('ai_assistant_source') || ''; } catch (e) {}
         }
 
-        if (gaId && gaId.indexOf('REACT_APP_') === -1 && /^G-[A-Z0-9]+$/i.test(gaId)) {
+        var gaLoaded = false;
+        var hasValidGaId = Boolean(gaId && gaId.indexOf('REACT_APP_') === -1 && /^G-[A-Z0-9]+$/i.test(gaId));
+
+        function loadGtagScript() {
+          if (gaLoaded || !hasValidGaId) return;
+          gaLoaded = true;
           var s = document.createElement('script');
           s.async = true;
           s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
           document.head.appendChild(s);
+          window.removeEventListener('pointerdown', loadGtagScript);
+          window.removeEventListener('keydown', loadGtagScript);
+          window.removeEventListener('touchstart', loadGtagScript);
+          window.removeEventListener('scroll', loadGtagScript);
+        }
+
+        if (hasValidGaId) {
+          // Queue initial config and AI attribution immediately in dataLayer;
+          // load gtag/js on first user interaction or after page load settles so it never hurts mobile speed
           window.gtag('js', new Date());
           var cfg = detectedAi
             ? {
@@ -266,9 +294,18 @@
               channel_group: 'AI Assistants'
             });
           }
+
+          window.addEventListener('pointerdown', loadGtagScript, { passive: true, once: true });
+          window.addEventListener('keydown', loadGtagScript, { passive: true, once: true });
+          window.addEventListener('touchstart', loadGtagScript, { passive: true, once: true });
+          window.addEventListener('scroll', loadGtagScript, { passive: true, once: true });
+          window.addEventListener('load', function() {
+            window.setTimeout(loadGtagScript, 5000);
+          }, { once: true });
         }
 
         window.trackLead = function(leadSource) {
+          loadGtagScript();
           var payload = {
             currency: 'USD',
             value: 1,
@@ -292,18 +329,6 @@
           }
         });
       })();
-    </script>
-
-    <!-- Performance monitoring -->
-    <script>
-      window.addEventListener('load', function() {
-        if ('performance' in window) {
-          var navigation = performance.getEntriesByType('navigation')[0];
-          if (navigation) {
-            console.log('Page load time:', navigation.loadEventEnd - navigation.loadEventStart, 'ms');
-          }
-        }
-      });
     </script>
 
     <title>Lightin Up Utah - Professional LED Car Lighting Installation</title>

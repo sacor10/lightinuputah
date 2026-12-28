@@ -1,16 +1,17 @@
-import React, { Suspense, useLayoutEffect, useRef, useState, useCallback } from 'react';
+import React, { Suspense, useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 
 import './App.css';
-import ContactForm from './components/ContactForm';
 import ErrorBoundary from './components/ErrorBoundary';
 import LaserBackground from './components/LaserBackground';
 import { ReactComponent as LogoSvg } from './images/logo.svg';
 import { useIsMobile } from './hooks/useIsMobile';
+import { useInViewport } from './hooks/useInViewport';
 import { trackServiceSelect } from './utils/analytics';
 
-// Lazy load heavy components
+// Lazy load heavy / below-the-fold components
 const Gallery = React.lazy(() => import('./components/Gallery'));
 const Slideshow = React.lazy(() => import('./components/Slideshow'));
+const ContactForm = React.lazy(() => import('./components/ContactForm'));
 
 // Loading fallback components
 const SlideshowSkeleton: React.FC = () => (
@@ -30,16 +31,80 @@ const GallerySkeleton: React.FC = () => (
   </div>
 );
 
+const ContactFormSkeleton: React.FC = () => (
+  <div className="contact-form-skeleton" aria-busy="true" aria-label="Loading contact form">
+    <div className="skeleton-form-title"></div>
+    <div className="skeleton-form-field"></div>
+    <div className="skeleton-form-field"></div>
+    <div className="skeleton-form-field"></div>
+    <div className="skeleton-form-textarea"></div>
+    <div className="skeleton-form-button"></div>
+  </div>
+);
+
 const App: React.FC = () => {
   const isMobile = useIsMobile();
   const headerRef = useRef<HTMLElement>(null);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [loadHeroVideo, setLoadHeroVideo] = useState(false);
+
+  const initialHash = typeof window !== 'undefined' ? window.location.hash : '';
+  const [gallerySectionRef, isGalleryNearViewport] = useInViewport<HTMLElement>({
+    rootMargin: '300px 0px',
+    initialVisible: initialHash === '#gallery',
+  });
+  const [contactSectionRef, isContactNearViewport] = useInViewport<HTMLElement>({
+    rootMargin: '300px 0px',
+    initialVisible: initialHash === '#contact',
+  });
+  const shouldMountGallery = isGalleryNearViewport || selectedCategory !== null;
 
   const handleServiceClick = useCallback((category: string) => {
     trackServiceSelect(category);
     setSelectedCategory(category);
     document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
+
+  // Defer the 3.7 MB background video until after initial load so it never competes with FCP/LCP
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let cancelled = false;
+    const enableVideo = () => {
+      if (!cancelled) {
+        setLoadHeroVideo(true);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      const id = window.setTimeout(enableVideo, 150);
+      return () => {
+        cancelled = true;
+        window.clearTimeout(id);
+      };
+    }
+
+    const onLoad = () => {
+      window.setTimeout(enableVideo, 150);
+    };
+    window.addEventListener('load', onLoad, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', onLoad);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!loadHeroVideo || !heroVideoRef.current) return;
+    heroVideoRef.current.load();
+    heroVideoRef.current.play().catch(() => {
+      // Autoplay blocked by browser policy; poster remains visible
+    });
+  }, [loadHeroVideo]);
 
   // Scroll-linked collapsing header: collapses 1:1 with scrollY so bottom edge meets hero
   useLayoutEffect(() => {
@@ -104,16 +169,19 @@ const App: React.FC = () => {
       <main id="main-content">
       <section className="hero">
         <video
+          ref={heroVideoRef}
           className="hero-video"
-          autoPlay
+          autoPlay={loadHeroVideo}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster={`${process.env.PUBLIC_URL}/gwagon-starlight-poster.jpg`}
           aria-hidden="true"
         >
-          <source src={`${process.env.PUBLIC_URL}/gwagon-starlight.mp4`} type="video/mp4" />
+          {loadHeroVideo && (
+            <source src={`${process.env.PUBLIC_URL}/gwagon-starlight.mp4`} type="video/mp4" />
+          )}
         </video>
         <div className="hero-overlay"></div>
         <div className="container hero-content">
@@ -169,21 +237,31 @@ const App: React.FC = () => {
         </div>
       </section>
 
-      <section id="gallery" className="gallery">
+      <section id="gallery" className="gallery" ref={gallerySectionRef}>
         <ErrorBoundary>
-          <Suspense fallback={<GallerySkeleton />}>
-            <Gallery selectedCategory={selectedCategory} onCategoryApplied={() => setSelectedCategory(null)} />
-          </Suspense>
+          {shouldMountGallery ? (
+            <Suspense fallback={<GallerySkeleton />}>
+              <Gallery selectedCategory={selectedCategory} onCategoryApplied={() => setSelectedCategory(null)} />
+            </Suspense>
+          ) : (
+            <GallerySkeleton />
+          )}
         </ErrorBoundary>
       </section>
 
-      <section id="contact" className="contact">
+      <section id="contact" className="contact" ref={contactSectionRef}>
         <div className="container">
           <h2>Get In Touch</h2>
           <div className="contact-content">
             <div className="contact-form-section">
               <ErrorBoundary>
-                <ContactForm />
+                {isContactNearViewport ? (
+                  <Suspense fallback={<ContactFormSkeleton />}>
+                    <ContactForm />
+                  </Suspense>
+                ) : (
+                  <ContactFormSkeleton />
+                )}
               </ErrorBoundary>
             </div>
             <div className="contact-info">

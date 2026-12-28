@@ -664,6 +664,47 @@ body {
   border-radius: 8px;
 }
 
+.contact-form-skeleton {
+  width: 100%;
+  min-height: 580px;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-form-skeleton .skeleton-form-title,
+.contact-form-skeleton .skeleton-form-field,
+.contact-form-skeleton .skeleton-form-textarea,
+.contact-form-skeleton .skeleton-form-button {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+.contact-form-skeleton .skeleton-form-title {
+  height: 2rem;
+  width: 75%;
+  margin: 0 auto 0.5rem;
+}
+
+.contact-form-skeleton .skeleton-form-field {
+  height: 48px;
+}
+
+.contact-form-skeleton .skeleton-form-textarea {
+  height: 120px;
+}
+
+.contact-form-skeleton .skeleton-form-button {
+  height: 52px;
+  margin-top: 0.5rem;
+}
+
 @keyframes shimmer {
   0% {
     background-position: -200% 0;

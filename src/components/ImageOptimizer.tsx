@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getContentfulSrcSet, getOptimizedContentfulUrl, normalizeContentfulUrl } from '../utils/imageUtils';
 
 interface ImageOptimizerProps {
   src: string;
@@ -24,19 +25,6 @@ const ImageOptimizer: React.FC<ImageOptimizerProps> = ({
   const [isInView, setIsInView] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
-
-  // Generate responsive image sources
-  const generateSrcSet = (imageUrl: string) => {
-    // For Contentful images, we can add width parameters
-    const baseUrl = imageUrl.split('?')[0];
-    const params = imageUrl.includes('?') ? imageUrl.split('?')[1] : '';
-    
-    // Generate different sizes for responsive images
-    const widths = [400, 800, 1200, 1600];
-    return widths
-      .map(width => `${baseUrl}?w=${width}&q=80&${params}`)
-      .join(', ');
-  };
 
   // Intersection Observer for lazy loading
   useEffect(() => {
@@ -80,12 +68,10 @@ const ImageOptimizer: React.FC<ImageOptimizerProps> = ({
     }
   };
 
-  // Determine correct image URL
-  let imageUrl = src;
-  if (src.startsWith('//')) {
-    imageUrl = 'https:' + src;
-  }
-  const srcSet = generateSrcSet(imageUrl);
+  // Determine correct image URL with responsive WebP variants
+  const normalizedUrl = normalizeContentfulUrl(src);
+  const imageUrl = getOptimizedContentfulUrl(normalizedUrl, 800);
+  const srcSet = getContentfulSrcSet(normalizedUrl);
 
   return (
     <div 
@@ -121,6 +107,7 @@ const ImageOptimizer: React.FC<ImageOptimizerProps> = ({
           sizes={sizes}
           alt={alt}
           loading={loading}
+          decoding="async"
           onLoad={handleLoad}
           onError={handleError}
           className={`optimized-image ${isLoaded ? 'fade-in' : ''}`}

@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 
 import './index.css';
 import App from './App';
-import reportWebVitals from './reportWebVitals';
 import { detectAiAssistantSource } from './utils/analytics';
 
 detectAiAssistantSource();
@@ -17,5 +16,9 @@ root.render(
   </React.StrictMode>
 );
 
-// Report web vitals for performance monitoring
-reportWebVitals();
+// Report web vitals in development only to avoid shipping an unused chunk in production
+if (process.env.NODE_ENV === 'development') {
+  import('./reportWebVitals').then(({ default: reportWebVitals }) => {
+    reportWebVitals();
+  });
+}
