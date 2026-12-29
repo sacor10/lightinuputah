@@ -25,7 +25,7 @@ const PASSAGES = [
     ].join('\n'),
   },
   {
-    url: 'https://lightinuputah.com/#services',
+    url: 'https://lightinuputah.com/starlight-headliners/',
     title: 'Starlight Headliners & Interior Ambient LED Lighting',
     keywords: ['starlight', 'starlights', 'headliner', 'headliners', 'interior', 'cabin', 'ambient', 'fiber optic', 'stars', 'roof', 'footwell'],
     body: [
@@ -35,17 +35,27 @@ const PASSAGES = [
     ].join('\n'),
   },
   {
-    url: 'https://lightinuputah.com/#services',
-    title: 'Custom Headlights & Full LED System Installations',
-    keywords: ['headlight', 'headlights', 'full led', 'led systems', 'retrofits', 'halos', 'rgb', 'drl', 'beam', 'upgrade'],
+    url: 'https://lightinuputah.com/full-led-systems/',
+    title: 'Full LED System Installations',
+    keywords: ['full led', 'led systems', 'complete led', 'full vehicle', 'package', 'interior', 'exterior'],
     body: [
-      '### Custom Headlights & Full LED Systems',
+      '### Full LED Systems',
       '',
-      "We perform custom headlight modifications, LED upgrades, and complete vehicle LED lighting system installations in Salt Lake City and across the Wasatch Front."
+      "We install complete vehicle LED lighting systems combining interior ambient lighting, headlights, and exterior accents across Salt Lake City and the Wasatch Front."
     ].join('\n'),
   },
   {
-    url: 'https://lightinuputah.com/#services',
+    url: 'https://lightinuputah.com/custom-headlights/',
+    title: 'Custom Headlights & LED Upgrades',
+    keywords: ['headlight', 'headlights', 'retrofits', 'halos', 'rgb', 'drl', 'beam', 'upgrade'],
+    body: [
+      '### Custom Headlights',
+      '',
+      "We perform custom headlight modifications and LED upgrades for cars, trucks, and SUVs in Salt Lake City and across the Wasatch Front."
+    ].join('\n'),
+  },
+  {
+    url: 'https://lightinuputah.com/underglow-exterior-lights/',
     title: 'Underglow & Exterior Accent Lighting Installation',
     keywords: ['underglow', 'exterior', 'accent', 'underbody', 'chassis', 'wheel well', 'rock lights', 'rgbw'],
     body: [
@@ -55,7 +65,7 @@ const PASSAGES = [
     ].join('\n'),
   },
   {
-    url: 'https://lightinuputah.com/#legality',
+    url: 'https://lightinuputah.com/utah-led-lighting-laws/',
     title: 'Is underglow or LED lighting on my vehicle legal in Utah? (Utah Code §41-6a-1616)',
     keywords: ['legal', 'legality', 'law', 'utah code', '41-6a-1616', 'underglow', 'red', 'blue', 'flashing', 'strobing', 'emergency', 'colors', 'green', 'white', 'amber', 'purple', 'disclaimer', 'statute', 'banned', 'allowed'],
     body: [

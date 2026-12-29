@@ -21,19 +21,19 @@ We are Lightin' Up Utah! Vehicle lighting installers in Salt Lake City, Utah spe
 
 ## Our Services
 
-### Full LED Systems
+### [Full LED Systems](https://lightinuputah.com/full-led-systems/)
 
 Complete LED lighting system installations for your vehicle.
 
-### Headlights
+### [Headlights](https://lightinuputah.com/custom-headlights/)
 
 Custom headlight modifications and LED upgrades.
 
-### Starlights/Interior Lights
+### [Starlights/Interior Lights](https://lightinuputah.com/starlight-headliners/)
 
 Interior lighting solutions including starlight headliners and ambient cabin lighting.
 
-### Underglow/Exterior Lights
+### [Underglow/Exterior Lights](https://lightinuputah.com/underglow-exterior-lights/)
 
 Exterior lighting including underglow and accent lighting.
 
@@ -52,7 +52,7 @@ Ready to light up your ride? Send us a message or request a quote.
 
 ## Is underglow or LED lighting on my vehicle legal?
 
-LED underglow, accent lights, and interior lighting on your vehicle are **not specifically banned** in Utah. Under [Utah Code §41-6a-1616](https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S1616.html), the law prohibits certain colors and flashing lights on non-emergency vehicles, but there is no specific prohibition against underglow or LED accent lighting on cars and trucks.
+LED underglow, accent lights, and interior lighting on your vehicle are **not specifically banned** in Utah. Under [Utah Code §41-6a-1616](https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S1616.html), the law prohibits certain colors and flashing lights on non-emergency vehicles, but there is no specific prohibition against underglow or LED accent lighting on cars and trucks. See the full [Utah LED Lighting Laws](https://lightinuputah.com/utah-led-lighting-laws/) guide for more details.
 
 ### Restricted on Non-Emergency Vehicles
 
@@ -68,3 +68,11 @@ LED underglow, accent lights, and interior lighting on your vehicle are **not sp
 - Make sure your lighting **does not obstruct** required vehicle lights (headlights, brake lights, turn signals).
 
 *Disclaimer: This information is provided for general reference only and does not constitute legal advice. Laws can change — always verify current regulations with local authorities.*
+
+## Service & Guide Pages
+
+- [Full LED Systems](https://lightinuputah.com/full-led-systems/)
+- [Custom Headlights](https://lightinuputah.com/custom-headlights/)
+- [Starlight Headliners](https://lightinuputah.com/starlight-headliners/)
+- [Underglow & Exterior Lights](https://lightinuputah.com/underglow-exterior-lights/)
+- [Utah LED Lighting Laws](https://lightinuputah.com/utah-led-lighting-laws/)

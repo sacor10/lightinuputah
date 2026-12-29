@@ -53,7 +53,7 @@ const LaserBackground: React.FC = () => {
     const parent = canvas.parentElement;
     if (!parent) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(parent.getBoundingClientRect().width);
     const h = HEADER_MAX_HEIGHT;
     if (w <= 0) return;
@@ -83,42 +83,43 @@ const LaserBackground: React.FC = () => {
     const oy = h + 10;
     const beamLength = Math.max(w, h) * 2;
 
+    // Batch blend mode and cap state across all beams and avoid expensive shadowBlur filters
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.lineCap = 'round';
+
     for (const beam of BEAMS) {
       const rad = (beam.angle * Math.PI) / 180;
       const ex = ox + Math.sin(rad) * beamLength;
       const ey = oy - Math.cos(rad) * beamLength;
 
-      // Wide glow
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.strokeStyle = beam.glowColor;
-      ctx.lineWidth = beam.width * 4;
-      ctx.lineCap = 'round';
       ctx.beginPath();
       ctx.moveTo(ox, oy);
       ctx.lineTo(ex, ey);
+
+      // Wide glow
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = beam.glowColor;
+      ctx.lineWidth = beam.width * 4;
       ctx.stroke();
 
       // Medium glow
-      ctx.strokeStyle = beam.glowColor;
       ctx.lineWidth = beam.width * 2;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(ex, ey);
+      ctx.stroke();
+
+      // Inner neon halo
+      ctx.strokeStyle = beam.color;
+      ctx.globalAlpha = 0.45;
+      ctx.lineWidth = beam.width * 1.15;
       ctx.stroke();
 
       // Bright core
-      ctx.strokeStyle = beam.color;
-      ctx.lineWidth = beam.width * 0.5;
-      ctx.shadowColor = beam.color;
-      ctx.shadowBlur = 4;
-      ctx.beginPath();
-      ctx.moveTo(ox, oy);
-      ctx.lineTo(ex, ey);
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = beam.width * 0.55;
       ctx.stroke();
-
-      ctx.restore();
     }
+
+    ctx.restore();
 
     // Subtle vignette
     const vignette = ctx.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.8);
@@ -129,7 +130,7 @@ const LaserBackground: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    draw();
+    const rafId = requestAnimationFrame(draw);
     const handleResize = () => draw();
     window.addEventListener('resize', handleResize);
     const canvas = canvasRef.current;
@@ -142,6 +143,7 @@ const LaserBackground: React.FC = () => {
       observer.observe(parent);
     }
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('resize', handleResize);
       observer?.disconnect();
     };

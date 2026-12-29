@@ -17,6 +17,7 @@ const Slideshow: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [currentFilter, setCurrentFilter] = useState<string | null>(null);
+  const [hasLoadedFirstSlide, setHasLoadedFirstSlide] = useState(false);
   
   // Fullscreen state
   const [fullscreenImage, setFullscreenImage] = useState<null | {
@@ -317,19 +318,29 @@ const Slideshow: React.FC = () => {
                 }}
               >
                 {filteredItems.map((item, index) => {
-                  // Only render images that are currently visible or adjacent (for smooth transitions)
-                  const isVisible = Math.abs(index - currentIndex) <= 1;
+                  // Always render current slide; only render adjacent slides after the first slide loads or user interacts
+                  const isCurrent = index === currentIndex;
+                  const isAdjacent = Math.abs(index - currentIndex) === 1;
+                  const isVisible =
+                    isCurrent || (isAdjacent && (hasLoadedFirstSlide || currentIndex > 0 || isSwiping));
                   
                   return (
                     <div key={item.id} className="slideshow-slide">
                       {isVisible ? (
                         <img 
-                          src={getOptimizedContentfulUrl(item.imageUrl, 800)} 
-                          srcSet={getContentfulSrcSet(item.imageUrl, [400, 800, 1200])}
-                          sizes="100vw"
+                          src={getOptimizedContentfulUrl(item.imageUrl, 640, 75)} 
+                          srcSet={getContentfulSrcSet(item.imageUrl, [400, 640, 800], 75)}
+                          sizes="(max-width: 768px) 100vw, 1200px"
                           alt={item.title}
-                          loading={index === currentIndex ? 'eager' : 'lazy'}
+                          loading={isCurrent ? 'eager' : 'lazy'}
                           decoding="async"
+                          fetchPriority="low"
+                          onLoad={() => {
+                            if (isCurrent) setHasLoadedFirstSlide(true);
+                          }}
+                          onError={() => {
+                            if (isCurrent) setHasLoadedFirstSlide(true);
+                          }}
                           className="slideshow-image"
                           onClick={() => setFullscreenImage({
                             url: item.imageUrl,
@@ -379,6 +390,7 @@ const Slideshow: React.FC = () => {
                 sizes="(max-width: 1200px) 100vw, 1200px"
                 alt={filteredItems[currentIndex]?.title}
                 decoding="async"
+                fetchPriority="low"
                 className={`slideshow-image ${isTransitioning ? 'fade-out' : 'fade-in'}`}
                 onClick={() => setFullscreenImage({
                   url: filteredItems[currentIndex]?.imageUrl || '',

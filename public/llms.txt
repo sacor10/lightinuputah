@@ -7,6 +7,11 @@ Based in Salt Lake City, Utah. Contact: info@lightinuputah.com or Instagram @lig
 ## Pages
 
 - [Home](https://lightinuputah.com/): Main landing page with service overview, installation gallery, quote request form, contact details, and Utah LED/underglow legality guide.
+- [Full LED Systems](https://lightinuputah.com/full-led-systems/): Complete custom automotive LED lighting system installations across Salt Lake City and the Wasatch Front.
+- [Custom Headlights](https://lightinuputah.com/custom-headlights/): Custom headlight modifications, accents, and LED upgrades for cars, trucks, and SUVs in Utah.
+- [Starlight Headliners](https://lightinuputah.com/starlight-headliners/): Fiber-optic starlight headliners and interior ambient LED lighting installations.
+- [Underglow & Exterior Lights](https://lightinuputah.com/underglow-exterior-lights/): Custom exterior LED underglow and accent lighting compliant with Utah Code §41-6a-1616 guidelines.
+- [Utah LED Lighting Laws](https://lightinuputah.com/utah-led-lighting-laws/): Guide to Utah Code §41-6a-1616 covering legal colors, prohibited red/blue emergency colors, and steady vs. flashing rules.
 - [Home (Markdown)](https://lightinuputah.com/index.md): Clean Markdown copy of the Lightin' Up Utah homepage.
 
 ## Sections

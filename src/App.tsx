@@ -48,6 +48,7 @@ const App: React.FC = () => {
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [loadHeroVideo, setLoadHeroVideo] = useState(false);
+  const [isHeroVideoReady, setIsHeroVideoReady] = useState(false);
 
   const initialHash = typeof window !== 'undefined' ? window.location.hash : '';
   const [gallerySectionRef, isGalleryNearViewport] = useInViewport<HTMLElement>({
@@ -66,10 +67,21 @@ const App: React.FC = () => {
     document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  // Defer the 3.7 MB background video until after initial load so it never competes with FCP/LCP
+  // Load the 3.8 MB background video after interaction on mobile and after load/idle on desktop
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const connection = (navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }).connection;
+    if (
+      connection?.saveData ||
+      connection?.effectiveType === 'slow-2g' ||
+      connection?.effectiveType === '2g'
+    ) {
       return;
     }
 
@@ -80,27 +92,54 @@ const App: React.FC = () => {
       }
     };
 
-    if (document.readyState === 'complete') {
-      const id = window.setTimeout(enableVideo, 150);
+    if (window.innerWidth <= 768) {
+      const events: (keyof WindowEventMap)[] = ['pointerdown', 'touchstart', 'scroll', 'keydown'];
+      const onInteract = () => {
+        events.forEach(eventName => window.removeEventListener(eventName, onInteract));
+        enableVideo();
+      };
+      events.forEach(eventName =>
+        window.addEventListener(eventName, onInteract, { passive: true, once: true })
+      );
       return () => {
         cancelled = true;
-        window.clearTimeout(id);
+        events.forEach(eventName => window.removeEventListener(eventName, onInteract));
       };
     }
 
-    const onLoad = () => {
-      window.setTimeout(enableVideo, 150);
+    let timeoutId: number | undefined;
+    let idleId: number | undefined;
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
     };
-    window.addEventListener('load', onLoad, { once: true });
+
+    const scheduleDesktopVideo = () => {
+      timeoutId = window.setTimeout(() => {
+        if (win.requestIdleCallback) {
+          idleId = win.requestIdleCallback(enableVideo, { timeout: 1000 });
+        } else {
+          enableVideo();
+        }
+      }, 300);
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleDesktopVideo();
+    } else {
+      window.addEventListener('load', scheduleDesktopVideo, { once: true });
+    }
+
     return () => {
       cancelled = true;
-      window.removeEventListener('load', onLoad);
+      window.removeEventListener('load', scheduleDesktopVideo);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+      if (idleId !== undefined && win.cancelIdleCallback) win.cancelIdleCallback(idleId);
     };
   }, []);
 
   useEffect(() => {
     if (!loadHeroVideo || !heroVideoRef.current) return;
-    heroVideoRef.current.load();
     heroVideoRef.current.play().catch(() => {
       // Autoplay blocked by browser policy; poster remains visible
     });
@@ -168,21 +207,31 @@ const App: React.FC = () => {
 
       <main id="main-content">
       <section className="hero">
-        <video
-          ref={heroVideoRef}
-          className="hero-video"
-          autoPlay={loadHeroVideo}
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster={`${process.env.PUBLIC_URL}/gwagon-starlight-poster.jpg`}
+        <img
+          src={`${process.env.PUBLIC_URL}/gwagon-starlight-poster.jpg`}
+          alt=""
+          className="hero-video hero-poster"
+          width={1280}
+          height={720}
+          fetchPriority="high"
           aria-hidden="true"
-        >
-          {loadHeroVideo && (
+        />
+        {loadHeroVideo && (
+          <video
+            ref={heroVideoRef}
+            className={`hero-video hero-video-layer${isHeroVideoReady ? ' is-ready' : ''}`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            onPlaying={() => setIsHeroVideoReady(true)}
+            onLoadedData={() => setIsHeroVideoReady(true)}
+            aria-hidden="true"
+          >
             <source src={`${process.env.PUBLIC_URL}/gwagon-starlight.mp4`} type="video/mp4" />
-          )}
-        </video>
+          </video>
+        )}
         <div className="hero-overlay"></div>
         <div className="container hero-content">
           <h1 className="hero-title">Professional LED Car Lighting Installation in Salt Lake City, Utah</h1>
@@ -319,6 +368,13 @@ const App: React.FC = () => {
       <footer className="footer">
         <div className="container">
           <p>&copy; 2025 LightinUpUtah - Professional LED Car Lighting Installation</p>
+          <nav className="footer-links" aria-label="Service and guide pages">
+            <a href="/full-led-systems/">Full LED Systems</a>
+            <a href="/custom-headlights/">Custom Headlights</a>
+            <a href="/starlight-headliners/">Starlight Headliners</a>
+            <a href="/underglow-exterior-lights/">Underglow &amp; Exterior Lights</a>
+            <a href="/utah-led-lighting-laws/">Utah LED Lighting Laws</a>
+          </nav>
         </div>
       </footer>
     </div>
